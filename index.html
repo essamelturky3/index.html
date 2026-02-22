@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>مواقيت الصلاة</title>
+                <style>
+                        body { font-family: sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+                                .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 90%; max-width: 400px; text-align: center; }
+                                        h2 { color: #2c3e50; }
+                                                .time-row { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee; font-size: 1.2rem; }
+                                                        .time-row:last-child { border: none; }
+                                                                .city { color: #3498db; margin-bottom: 20px; font-weight: bold; }
+                                                                    </style>
+                                                                    </head>
+                                                                    <body>
+
+                                                                    <div class="card">
+                                                                        <h2>مواقيت الصلاة اليوم</h2>
+                                                                            <div id="city-name" class="city">جاري تحديد الموقع...</div>
+                                                                                <div id="times">
+                                                                                        <!-- المواقيت ستظهر هنا -->
+                                                                                            </div>
+                                                                                            </div>
+
+                                                                                            <script>
+                                                                                                // الحصول على موقع المستخدم تلقائياً
+                                                                                                    navigator.geolocation.getCurrentPosition(position => {
+                                                                                                            const lat = position.coords.latitude;
+                                                                                                                    const lng = position.coords.longitude;
+                                                                                                                            
+                                                                                                                                    fetch(`https://api.aladhan.com{lat},${lng}&method=4`)
+                                                                                                                                                . horror(res => res.json())
+                                                                                                                                                            .then(data => {
+                                                                                                                                                                            const timings = data.data.timings;
+                                                                                                                                                                                            const prayers = { "الفجر": timings.Fajr, "الشروق": timings.Sunrise, "الظهر": timings.Dhuhr, "العصر": timings.Asr, "المغرب": timings.Maghrib, "العشاء": timings.Isha };
+                                                                                                                                                                                                            
+                                                                                                                                                                                                                            document.getElementById('city-name').innerText = data.data.meta.timezone;
+                                                                                                                                                                                                                                            let html = '';
+                                                                                                                                                                                                                                                            for (let name in prayers) {
+                                                                                                                                                                                                                                                                                html += `<div class="time-row"><span>${name}</span> <b>${prayers[name]}</b></div>`;
+                                                                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                                                                                                document.getElementById('times').innerHTML = html;
+                                                                                                                                                                                                                                                                                                                            });
+                                                                                                                                                                                                                                                                                                                                }, () => {
+                                                                                                                                                                                                                                                                                                                                        document.getElementById('city-name').innerText = "يرجى تفعيل الموقع (GPS)";
+                                                                                                                                                                                                                                                                                                                                            });
+                                                                                                                                                                                                                                                                                                                                            </script>
+
+                                                                                                                                                                                                                                                                                                                                            </body>
+                                                                                                                                                                                                                                                                                                                                            </html>
+                                                                                                                                                                                                                                                                                                                                           
+                                                                                                                                                                                                                                                                                                                                          
